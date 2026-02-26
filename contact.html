@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root { --primary: #002d52; --secondary: #f39c12; --bg: #f4f7f9; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: #333; }
+        
+        .contact-header { 
+            background: linear-gradient(rgba(0,45,82,0.9), rgba(0,45,82,0.9)), url('https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; color: white; padding: 60px 20px; text-align: center;
+        }
+
+        .container { max-width: 1100px; margin: -40px auto 50px; padding: 0 20px; }
+        
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        /* بطاقات الاتصال */
+        .info-card { 
+            background: white; padding: 30px; border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center;
+            border-bottom: 4px solid var(--secondary);
+        }
+        .info-card i { font-size: 40px; color: var(--secondary); margin-bottom: 15px; }
+        .info-card h3 { color: var(--primary); margin-bottom: 10px; }
+        .info-card p { color: #666; line-height: 1.6; }
+
+        /* النموذج والخريطة */
+        .main-content { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px;
+            background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 768px) { .main-content { grid-template-columns: 1fr; } }
+
+        .contact-form input, .contact-form textarea, .contact-form select {
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;
+        }
+        .submit-btn { 
+            background: var(--primary); color: white; border: none; padding: 15px 30px; 
+            border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s;
+        }
+        .submit-btn:hover { background: var(--secondary); }
+
+        .map-container { border-radius: 10px; overflow: hidden; height: 100%; min-height: 300px; border: 1px solid #ddd; }
+        
+        .whatsapp-btn {
+            display: inline-block; background: #25d366; color: white; padding: 10px 20px;
+            text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="contact-header">
+        <h1>Contactez Novelda Booking</h1>
+        <p>Nous sommes là للرد على جميع استفساراتكم</p>
+    </section>
+
+    <div class="container">
+        <div class="contact-grid">
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Téléphone</h3>
+                <p>+213 776 09 06 04<br>+213 673 00 81 08</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Adresse</h3>
+                <p>Bordj Bou Arreridj,<br>En face de la Maison de la Culture</p>
+            </div>
+            <div class="info-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p>Besoin d'une réponse rapide ?</p>
+                <a href="https://wa.me/213776090604" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Discuter</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="contact-form">
+                <h2 style="color: var(--primary);">Envoyez-nous un message</h2>
+                <form>
+                    <input type="text" placeholder="Votre Nom complet" required>
+                    <input type="tel" placeholder="Votre Numéro de téléphone" required>
+                    <select>
+                        <option value="">Service intéressé</option>
+                        <option value="oumra">Oumra</option>
+                        <option value="visa">Visa</option>
+                        <option value="voyage">Voyage Organisé</option>
+                    </select>
+                    <textarea placeholder="Votre message..." rows="5" required></textarea>
+                    <button type="submit" class="submit-btn">Envoyer le message</button>
+                </form>
+            </div>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3221.728343729!2d4.761!3d36.073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12f4090000000000%3A0x0000000000000000!2sMaison%20de%20la%20Culture%2C%20Bordj%20Bou%20Arreridj!5e0!3m2!1sfr!2sdz!4v1700000000000" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #888;">
+        <p>&copy; 2026 Novelda Booking - Bordj Bou Arreridj</p>
+    </footer>
+
+</body>
+</html>

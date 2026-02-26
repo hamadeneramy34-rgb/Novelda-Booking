@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Documents | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-color: #002d52;
+            --secondary-color: #f39c12;
+            --bg-light: #f4f7f6;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        /* --- قسم تتبع حالة الملف --- */
+        .status-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+
+        .progress-track {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step i {
+            width: 40px;
+            height: 40px;
+            background: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .step.active i { background: var(--secondary-color); }
+        .step.completed i { background: #2ecc71; }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #ddd;
+            z-index: 0;
+        }
+
+        /* --- قسم المستندات --- */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .doc-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .doc-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .doc-info h3 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .doc-info p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .btn-download {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover {
+            background: var(--secondary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div class="nav-container" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 50px;">
+            <div class="logo" style="font-size: 24px; font-weight: bold; color: #002d52;">Novelda<span style="color: #f39c12;">Booking</span></div>
+            <a href="index.html" style="text-decoration: none; color: #002d52; font-weight: bold;"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Mes Documents</h1>
+
+        <div class="status-card">
+            <div class="status-header">
+                <i class="fas fa-tasks fa-2x"></i>
+                <h2>État de mon dossier</h2>
+            </div>
+            <div class="progress-track">
+                <div class="progress-line"></div>
+                <div class="step completed">
+                    <i class="fas fa-file-import"></i>
+                    <span>Dépôt</span>
+                </div>
+                <div class="step active">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Traitement</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Terminé</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; color: #555;">
+                <i class="fas fa-info-circle"></i> Votre dossier est actuellement en cours de traitement par notre équipe.
+            </p>
+        </div>
+
+        <div class="docs-grid">
+            <div class="doc-item">
+                <div class="doc-info">
+                    <h3><i class="fas fa-plane-departure"></i> Billet d'avion</h3>
+                    <p>Référence: NV-78542</p>
+                </div>
+                <a href="#" class="btn-download"><i class="fas fa-download"></i> PDF</a>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-info">
+                    <h3><i class="fas fa-hotel"></i> Réservation d'hôtel</h3>
+                    <p>Istanbul - 5 Nuits</p>
+                </div>
+                <a href="#" class="btn-download"><i class="fas fa-download"></i> PDF</a>
+            </div>
+
+            <div class="doc-item">
+                <div class="doc-info">
+                    <h3><i class="fas fa-passport"></i> Visa Électronique</h3>
+                    <p>Statut: <span style="color: #2ecc71;">Validé</span></p>
+                </div>
+                <a href="#" class="btn-download"><i class="fas fa-download"></i> PDF</a>
+            </div>
+        </div>
+
+        <div id="no-docs" class="empty-state" style="display: none;">
+            <i class="fas fa-folder-open fa-4x"></i>
+            <p>Aucun document disponible pour le moment.</p>
+        </div>
+    </div>
+
+    <script>
+        // هنا يمكنك إضافة منطق لجلب البيانات من الـ LocalStorage إذا أردت
+        const userName = localStorage.getItem('userName');
+        if (!userName) {
+            alert("Veuillez vous connecter pour voir vos documents.");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

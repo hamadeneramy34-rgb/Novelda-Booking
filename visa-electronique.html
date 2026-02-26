@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visas Électroniques | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        .visa-body {
+            background: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2017') no-repeat center center/cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* تم التغيير للسماح بالتمرير للأسفل */
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+        
+        .visa-body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 45, 82, 0.85); 
+            z-index: 1;
+        }
+
+        .page-title {
+            z-index: 2;
+            color: white;
+            font-size: 30px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .swiper {
+            width: 100%;
+            padding-top: 30px;
+            padding-bottom: 50px;
+            z-index: 2;
+        }
+
+        .swiper-slide {
+            width: 300px;
+            height: 480px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .flag-box { height: 40%; width: 100%; position: relative; }
+        .flag-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .price-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #f39c12;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .country-info {
+            height: 60%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .country-info h3 { color: #002d52; text-align: center; font-size: 20px; margin-bottom: 10px; }
+
+        .info-list { list-style: none; direction: ltr; margin-bottom: 15px; }
+        .info-list li {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .info-list i { color: #f39c12; margin-right: 10px; margin-top: 3px; }
+
+        .btn-commander {
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .swiper-button-next, .swiper-button-prev { color: #f39c12 !important; transform: scale(0.7); }
+
+        /* --- تصميم صندوق التتبع المضاف ليتناسب مع الفيزا الإلكترونية --- */
+        .tracking-section {
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .tracking-section h2 { color: #002d52; font-size: 20px; margin-bottom: 15px; }
+        .input-group { display: flex; gap: 8px; margin-bottom: 15px; }
+        .track-input { 
+            flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 8px; outline: none; 
+        }
+        .btn-track { 
+            background: #f39c12; color: white; border: none; padding: 0 20px; 
+            border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+        .stepper { display: flex; justify-content: space-between; margin-top: 25px; position: relative; direction: rtl; }
+        .step { position: relative; z-index: 2; flex: 1; }
+        .circle { 
+            width: 30px; height: 30px; background: #ddd; border-radius: 50%; 
+            margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; 
+            font-size: 12px; color: white; 
+        }
+        .step.active .circle { background: #f39c12; box-shadow: 0 0 10px #f39c12; }
+        .step.done .circle { background: #27ae60; }
+        .step::after {
+            content: ""; position: absolute; top: 15px; right: -50%; width: 100%; height: 2px; background: #ddd; z-index: -1;
+        }
+        .step:first-child::after { display: none; }
+        .step.done::after { background: #27ae60; }
+    </style>
+</head>
+<body class="visa-body">
+
+    <h1 class="page-title">Nos Visas Électroniques</h1>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/qa.png">
+                    <span class="price-badge">8.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Qatar</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-clock"></i> 24h – 3 Jours Ouvrables</li>
+                        <li><i class="fas fa-file-invoice"></i> Scan Passeport</li>
+                        <li><i class="fas fa-camera"></i> Photo</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/tr.png">
+                    <span class="price-badge">15.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Turquie (B1)</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-bolt"></i> Instantané</li>
+                        <li><i class="fas fa-passport"></i> Scan Passeport</li>
+                        <li><i class="fas fa-shield-alt"></i> Visa d'appuie</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/ae.png">
+                    <span class="price-badge">19.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Dubaï (EAU)</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-clock"></i> 24h – 48h</li>
+                        <li><i class="fas fa-id-card"></i> Scan Passeport</li>
+                        <li><i class="fas fa-user"></i> Photo Numérique</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/sa.png">
+                    <span class="price-badge">33.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Arabie Saoudite</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-history"></i> Traitement en 24h</li>
+                        <li><i class="fas fa-globe"></i> Schengen/USA/UK/GCC</li>
+                        <li><i class="fas fa-image"></i> Scan Photo</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/id.png">
+                    <span class="price-badge">30.000 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Indonésie</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-calendar-alt"></i> 8 à 14 jours</li>
+                        <li><i class="fas fa-money-bill-wave"></i> Paiement à l'avance</li>
+                        <li><i class="fas fa-print"></i> Scan Passeport (Pro)</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/az.png">
+                    <span class="price-badge">8.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Azerbaïdjan</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-clock"></i> 3 – 6 Jours Ouvrables</li>
+                        <li><i class="fas fa-file-pdf"></i> Scan passeport</li>
+                        <li><i class="fas fa-check"></i> Visa Touristique</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/om.png">
+                    <span class="price-badge">9.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Oman</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-clock"></i> 4 – 10 Jours</li>
+                        <li><i class="fas fa-passport"></i> Scan Passeport</li>
+                        <li><i class="fas fa-camera"></i> Photo</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="flag-box">
+                    <img src="https://flagcdn.com/w640/lk.png">
+                    <span class="price-badge">15.500 DA</span>
+                </div>
+                <div class="country-info">
+                    <h3>Sri Lanka (ETA)</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-bolt"></i> 48 Heures</li>
+                        <li><i class="fas fa-file-alt"></i> Scan Passeport</li>
+                        <li><i class="fas fa-camera"></i> Photo</li>
+                    </ul>
+                    <a href="https://wa.me/213776090604" class="btn-commander"><i class="fab fa-whatsapp"></i> Commander</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+    <div class="tracking-section">
+        <h2>Suivre ma Visa E-Electronic</h2>
+        <div class="input-group">
+            <input type="text" id="eTrackInput" placeholder="N° de commande (ex: NV-99)" class="track-input">
+            <button onclick="checkETrack()" class="btn-track">Suivre</button>
+        </div>
+        
+        <div id="eTrackResult" style="display: none;">
+            <div class="stepper">
+                <div class="step done"><div class="circle"><i class="fas fa-check"></i></div><span style="font-size:10px">Reçu</span></div>
+                <div class="step active"><div class="circle">2</div><span style="font-size:10px">En cours</span></div>
+                <div class="step"><div class="circle">3</div><span style="font-size:10px">Approuvé</span></div>
+                <div class="step"><div class="circle">4</div><span style="font-size:10px">Prêt</span></div>
+            </div>
+            <p style="margin-top:15px; color:#666; font-size:13px;">Votre demande est en cours de traitement par l'agence.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true,
+            coverflowEffect: {
+                rotate: 20,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+        });
+
+        function checkETrack() {
+            const input = document.getElementById('eTrackInput').value;
+            if(input) {
+                document.getElementById('eTrackResult').style.display = 'block';
+            } else {
+                alert("Veuillez entrer votre numéro de commande");
+            }
+        }
+    </script>
+</body>
+</html>

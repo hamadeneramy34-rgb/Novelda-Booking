@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;900&display=swap');
+        
+        :root {
+            --primary-bg: #001a2e; 
+            --accent-orange: #f39c12; 
+            --white: rgba(255, 255, 255, 0.98);
+            --dark-blue: #002d52;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; position: relative;
+            background-color: var(--primary-bg);
+            background-image: linear-gradient(rgba(0, 26, 46, 0.8), rgba(0, 26, 46, 0.8)), 
+                              url('https://images.unsplash.com/photo-1565552136439-b2181d392701?q=80&w=2070');
+            background-size: cover; background-position: center;
+        }
+
+        /* --- أيقونات الزوايا مع حركة نبض خفيفة --- */
+        .bg-icons i { 
+            position: absolute; 
+            color: rgba(255, 255, 255, 0.15); 
+            z-index: -1; 
+            animation: pulse 4s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.15; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 0.3; }
+        }
+        .fa-plane { top: 10%; left: 5%; font-size: 8rem; }
+        .fa-passport { top: 10%; right: 5%; font-size: 7rem; }
+        .fa-hotel { bottom: 10%; left: 5%; font-size: 7rem; }
+        .fa-sun { bottom: 10%; right: 5%; font-size: 8rem; color: rgba(243, 156, 18, 0.1); }
+
+        /* نص NOVELDA BOOKING البرتقالي */
+        .bg-text-animation {
+            position: absolute; font-size: 10vw; font-weight: 900;
+            color: rgba(243, 156, 18, 0.2); text-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
+            white-space: nowrap; z-index: -1; animation: moveText 25s linear infinite;
+        }
+        @keyframes moveText { 0% { transform: translateX(110%); } 100% { transform: translateX(-110%); } }
+
+        /* الحاوية الرئيسية */
+        .container {
+            background: var(--white); border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            position: relative; overflow: hidden; width: 850px; max-width: 95%; min-height: 580px; display: flex;
+        }
+
+        .form-container {
+            position: absolute; top: 0; height: 100%; width: 50%;
+            transition: all 0.6s ease-in-out; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 0 45px; background: white;
+        }
+
+        .sign-in-container { left: 0; z-index: 2; }
+        .sign-up-container { left: 0; opacity: 0; z-index: 1; }
+        .container.right-panel-active .sign-in-container { transform: translateX(100%); opacity: 0; }
+        .container.right-panel-active .sign-up-container { transform: translateX(100%); opacity: 1; z-index: 5; }
+
+        form { width: 100%; text-align: center; }
+        h1 { color: var(--dark-blue); margin-bottom: 10px; font-weight: 700; font-size: 26px; }
+
+        .social-container { margin: 15px 0; display: flex; justify-content: center; gap: 12px; }
+        .social-container a {
+            border: 1px solid #eee; border-radius: 50%; width: 42px; height: 42px; 
+            display: flex; justify-content: center; align-items: center;
+            color: var(--dark-blue); transition: 0.3s;
+        }
+        .social-container a:hover { background: var(--accent-orange); color: white; border-color: var(--accent-orange); }
+
+        input {
+            background: #f1f4f7; border: 1px solid transparent; padding: 12px 15px;
+            margin: 8px 0; width: 100%; border-radius: 10px; font-size: 14px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--accent-orange); background: white; box-shadow: 0 0 10px rgba(243, 156, 18, 0.1); }
+
+        button {
+            border-radius: 10px; border: none; background: var(--dark-blue);
+            color: white; font-size: 14px; font-weight: 600; padding: 14px 0; 
+            width: 100%; cursor: pointer; transition: 0.3s; margin-top: 15px; text-transform: uppercase;
+        }
+        button:hover { background: var(--accent-orange); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3); }
+        button.ghost { background: transparent; border: 2px solid white; width: 150px; margin-top: 0; }
+
+        .overlay-container {
+            position: absolute; top: 0; left: 50%; width: 50%; height: 100%;
+            overflow: hidden; transition: transform 0.6s ease-in-out; z-index: 100;
+        }
+        .container.right-panel-active .overlay-container { transform: translateX(-100%); }
+
+        .overlay {
+            background: linear-gradient(135deg, #002d52 0%, #f39c12 100%);
+            color: white; height: 100%; width: 200%; position: relative; left: -100%;
+            transform: translateX(0); transition: transform 0.6s ease-in-out;
+        }
+        .container.right-panel-active .overlay { transform: translateX(50%); }
+
+        .overlay-panel {
+            position: absolute; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 0 40px;
+            text-align: center; top: 0; height: 100%; width: 50%; transition: transform 0.6s ease-in-out;
+        }
+        .overlay-left { transform: translateX(-20%); }
+        .container.right-panel-active .overlay-left { transform: translateX(0); }
+        .overlay-right { right: 0; transform: translateX(0); }
+        .container.right-panel-active .overlay-right { transform: translateX(20%); }
+
+        .back-link { margin-top: 20px; display: block; color: var(--accent-orange); font-weight: 600; font-size: 14px; text-decoration: none;}
+
+        /* --- تنبيه مخصص (Custom Alert) --- */
+        #customAlert {
+            display: none; position: fixed; top: 20px; right: 20px; 
+            background: #e74c3c; color: white; padding: 15px 25px; 
+            border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+            z-index: 9999; animation: slideIn 0.5s forwards;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="customAlert">Message d'erreur ici</div>
+
+    <div class="bg-icons">
+        <i class="fa-solid fa-plane"></i>
+        <i class="fa-solid fa-passport"></i>
+        <i class="fa-solid fa-hotel"></i>
+        <i class="fa-solid fa-sun"></i>
+    </div>
+
+    <div class="bg-text-animation">NOVELDA BOOKING</div>
+
+    <div class="container" id="container">
+        <div class="form-container sign-up-container">
+            <form id="signUpForm">
+                <h1>Créer un Compte</h1>
+                <div class="social-container">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-google"></i></a>
+                    <a href="#"><i class="fab fa-microsoft"></i></a>
+                </div>
+                <input type="text" id="regName" placeholder="Nom et Prénom" required />
+                <input type="email" id="regEmail" placeholder="Email" required />
+                <input type="password" id="regPass" placeholder="Mot de passe" required />
+                <button type="button" onclick="handleSignUp()">S'inscrire</button>
+                <a href="index.html" class="back-link">← Retour</a>
+            </form>
+        </div>
+
+        <div class="form-container sign-in-container">
+            <form id="signInForm">
+                <h1>Se Connecter</h1>
+                <div class="social-container">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-google"></i></a>
+                    <a href="#"><i class="fab fa-microsoft"></i></a>
+                </div>
+                <input type="email" id="loginEmail" placeholder="Email" required />
+                <input type="password" id="loginPass" placeholder="Mot de passe" required />
+                <button type="button" onclick="handleSignIn()">Connexion</button>
+                <a href="index.html" class="back-link">← Retour à l'accueil</a>
+            </form>
+        </div>
+
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Bon retour!</h1>
+                    <p>Connectez-vous pour voir vos réservations Novelda</p>
+                    <button class="ghost" id="signIn">Se Connecter</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>Bonjour!</h1>
+                    <p>Créez un compte pour commencer à voyager avec nous</p>
+                    <button class="ghost" id="signUp">S'inscrire</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+        const alertBox = document.getElementById('customAlert');
+
+        signUpButton.addEventListener('click', () => container.classList.add("right-panel-active"));
+        signInButton.addEventListener('click', () => container.classList.remove("right-panel-active"));
+
+        function showAlert(msg, color = "#e74c3c") {
+            alertBox.innerText = msg;
+            alertBox.style.background = color;
+            alertBox.style.display = "block";
+            setTimeout(() => { alertBox.style.display = "none"; }, 3000);
+        }
+
+        function handleSignUp() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+
+            if(name === "" || email === "" || pass === "") {
+                showAlert("Veuillez remplir tous les champs !");
+                return;
+            }
+
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userPass', pass);
+            localStorage.setItem('userName', name);
+
+            showAlert("Compte créé avec succès !", "#2ecc71");
+            setTimeout(() => { container.classList.remove("right-panel-active"); }, 1500);
+        }
+
+        function handleSignIn() {
+            const emailInput = document.getElementById('loginEmail').value;
+            const passInput = document.getElementById('loginPass').value;
+            const storedEmail = localStorage.getItem('userEmail');
+            const storedPass = localStorage.getItem('userPass');
+
+            if(emailInput === "" || passInput === "") {
+                showAlert("Veuillez entrer vos identifiants.");
+                return;
+            }
+
+            if(emailInput === storedEmail && passInput === storedPass) {
+                showAlert("Bienvenue " + localStorage.getItem('userName') + " !", "#3498db");
+                setTimeout(() => { window.location.href = "index.html"; }, 1500);
+            } else {
+                showAlert("Erreur: Compte inconnu ou données incorrectes.");
+            }
+        }
+    </script>
+</body>
+</html>

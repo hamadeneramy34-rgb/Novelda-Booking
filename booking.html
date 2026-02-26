@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Cadeaux | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Cairo:wght@600&display=swap');
+        
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: #f4f7f6; display: flex; }
+
+        .sidebar { width: 250px; height: 100vh; background: #002d52; color: white; padding: 20px; position: fixed; z-index: 100; }
+        .sidebar h2 { color: #f39c12; font-size: 20px; text-align: center; margin-bottom: 30px; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar ul li { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar ul li a { color: white; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+
+        .main-content { margin-left: 250px; width: calc(100% - 250px); padding: 40px; }
+
+        .points-banner {
+            background: linear-gradient(135deg, #002d52, #00569d);
+            color: white; padding: 30px; border-radius: 20px; margin-bottom: 40px;
+        }
+        .progress-container { background: rgba(255,255,255,0.2); height: 12px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { background: #f39c12; height: 100%; width: 0%; border-radius: 10px; transition: 0.5s; }
+
+        .gift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .gift-card {
+            background: white; padding: 20px; border-radius: 15px; text-align: center;
+            border: 2px solid #ddd; transition: 0.3s; position: relative;
+        }
+
+        /* تنسيق الأيقونات */
+        .gift-card i.main-icon { font-size: 45px; color: #f39c12; margin-bottom: 15px; display: block; }
+        .gift-card .fa-circle-notch { transform: rotate(135deg); color: #2ecc71 !important; }
+        
+        .gift-card h4 { margin: 10px 0; color: #002d52; font-family: 'Cairo', sans-serif; }
+
+        /* حالة القفل */
+        .lock-overlay { 
+            position: absolute; top: 10px; right: 10px; color: #999; font-size: 20px; display: block; 
+        }
+
+        /* الزر الأخضر */
+        .btn-claim {
+            margin-top: 15px; padding: 10px 20px; border: none; border-radius: 8px;
+            background: #2ecc71; color: white; cursor: pointer; font-weight: bold;
+            width: 100%; font-family: 'Poppins'; display: none; /* مخفي افتراضياً */
+        }
+
+        /* التحكم في الظهور بالكلاسات */
+        .gift-card.available { border-color: #2ecc71; background: #fafffb; }
+        .gift-card.available .btn-claim { display: block; } /* يظهر فقط في المتاحة */
+        .gift-card.available .lock-overlay { display: none; } /* يختفي القفل في المتاحة */
+        
+        .gift-card.locked { opacity: 0.6; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Novelda<span>Booking</span></h2>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-gift"></i> Mes Cadeaux</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Réserver</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="points-banner">
+            <h2>Mes Points: <span id="userPointsDisplay">0</span></h2>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="gift-grid">
+            <div class="gift-card" id="card-5">
+                <i class="fas fa-lock lock-overlay"></i>
+                <i class="fas fa-tags main-icon"></i>
+                <h4>تخفيض بقيمة 3000 دج</h4>
+                <button class="btn-claim" onclick="handleClaim(5, 'Remise 3000 DA')">Réclamer</button>
+            </div>
+
+            <div class="gift-card" id="card-8">
+                <i class="fas fa-lock lock-overlay"></i>
+                <i class="fas fa-circle-notch main-icon"></i>
+                <h4>وسادة الطائرة مريحة</h4>
+                <button class="btn-claim" onclick="handleClaim(8, 'Oreiller de voyage')">Réclamer</button>
+            </div>
+
+            <div class="gift-card" id="card-10">
+                <i class="fas fa-lock lock-overlay"></i>
+                <i class="fas fa-suitcase-rolling main-icon"></i>
+                <h4>حقيبة سفر Valise</h4>
+                <button class="btn-claim" onclick="handleClaim(10, 'Valise de voyage')">Réclamer</button>
+            </div>
+
+            <div class="gift-card" id="card-15">
+                <i class="fas fa-lock lock-overlay"></i>
+                <i class="fas fa-gift main-icon"></i>
+                <h4>تخفيض بقيمة 5000 دج</h4>
+                <button class="btn-claim" onclick="handleClaim(15, 'Remise 5000 DA')">Réclamer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة التحديث الرئيسية
+        function refreshUI() {
+            let pts = parseInt(localStorage.getItem('userPoints')) || 0;
+            document.getElementById('userPointsDisplay').innerText = pts;
+            
+            let percent = Math.min((pts / 15) * 100, 100);
+            document.getElementById('progressBar').style.width = percent + "%";
+
+            // تحديث البطاقات
+            const config = [5, 8, 10, 15];
+            config.forEach(val => {
+                let card = document.getElementById('card-' + val);
+                if (pts >= val) {
+                    card.classList.add('available');
+                    card.classList.remove('locked');
+                } else {
+                    card.classList.remove('available');
+                    card.classList.add('locked');
+                }
+            });
+        }
+
+        // دالة الضغط على الزر (الاستلام)
+        function handleClaim(needed, name) {
+            let current = parseInt(localStorage.getItem('userPoints')) || 0;
+            
+            if (current >= needed) {
+                let ok = confirm("Voulez-vous échanger " + needed + " points contre " + name + " ?");
+                if (ok) {
+                    let newTotal = current - needed;
+                    localStorage.setItem('userPoints', newTotal);
+                    alert("Succès ! Cadeau réservé.");
+                    refreshUI(); // تحديث فوري للشاشة
+                }
+            } else {
+                alert("Points insuffisants !");
+            }
+        }
+
+        // التشغيل عند فتح الصفحة
+        window.onload = refreshUI;
+    </script>
+</body>
+</html>س

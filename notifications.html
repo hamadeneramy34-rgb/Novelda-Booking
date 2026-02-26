@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- تنسيق صفحة الإشعارات --- */
+        .notifications-section {
+            padding: 100px 20px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 70vh;
+        }
+        .notif-title {
+            color: #002d52;
+            border-bottom: 3px solid #f39c12;
+            display: inline-block;
+            margin-bottom: 30px;
+            padding-bottom: 5px;
+        }
+        .notif-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .notif-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 5px solid #ddd;
+            transition: 0.3s;
+        }
+        .notif-item.unread {
+            border-left-color: #f39c12;
+            background: #fffcf5;
+        }
+        .notif-icon {
+            width: 50px;
+            height: 50px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #002d52;
+        }
+        .notif-content {
+            flex: 1;
+        }
+        .notif-content h4 {
+            margin: 0 0 5px 0;
+            color: #002d52;
+            font-size: 16px;
+        }
+        .notif-content p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .notif-time {
+            font-size: 12px;
+            color: #999;
+        }
+        .empty-notif {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+        .empty-notif i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* زر العودة */
+        .btn-back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #f39c12;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav" style="background: #002d52; position: fixed; width: 100%; top: 0; z-index: 1000;">
+        <div class="nav-container">
+            <div class="logo">Novelda<span>Booking</span></div>
+            <a href="index.html" style="color: white; text-decoration: none;"><i class="fas fa-arrow-left"></i> Retour</a>
+        </div>
+    </nav>
+
+    <section class="notifications-section">
+        <a href="index.html" class="btn-back"><i class="fas fa-chevron-left"></i> Retour à l'accueil</a>
+        <h2 class="notif-title"><i class="fas fa-bell"></i> Mes Notifications</h2>
+
+        <div id="notificationsContainer" class="notif-list">
+            </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('notificationsContainer');
+            const points = parseInt(localStorage.getItem('userPoints')) || 0;
+            const userName = localStorage.getItem('userName') || "Voyageur";
+
+            // مصفوفة الإشعارات الافتراضية
+            let notifications = [
+                {
+                    title: "Bienvenue sur Novelda Booking",
+                    message: `Bonjour ${userName}, merci de nous avoir rejoints pour vos voyages en 2026 !`,
+                    time: "Récemment",
+                    icon: "fa-user-check",
+                    unread: false
+                }
+            ];
+
+            // إضافة إشعار "مبروك" تلقائياً إذا كان لديه نقاط
+            if (points >= 5) {
+                notifications.unshift({
+                    title: "Félicitations ! Cadeau débloqué 🎉",
+                    message: "مبروك! لقد جمعت نقاطاً كافية. يرجى التقرب من الوكالة لاستلام رسالتك أو هديتك.",
+                    time: "Maintenant",
+                    icon: "fa-gift",
+                    unread: true
+                });
+            } else if (points > 0) {
+                notifications.unshift({
+                    title: "Points de Fidélité",
+                    message: `Vous avez actuellement ${points} points. Continuez pour débloquer des cadeaux !`,
+                    time: "Aujourd'hui",
+                    icon: "fa-star",
+                    unread: true
+                });
+            }
+
+            // عرض الإشعارات
+            if (notifications.length > 0) {
+                container.innerHTML = notifications.map(n => `
+                    <div class="notif-item ${n.unread ? 'unread' : ''}">
+                        <div class="notif-icon">
+                            <i class="fas ${n.icon}"></i>
+                        </div>
+                        <div class="notif-content">
+                            <h4>${n.title}</h4>
+                            <p>${n.message}</p>
+                        </div>
+                        <div class="notif-time">${n.time}</div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = `
+                    <div class="empty-notif">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>Aucune notification pour le moment.</p>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

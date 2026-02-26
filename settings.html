@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- تنسيقات خاصة بصفحة الإعدادات --- */
+        .settings-container {
+            max-width: 900px;
+            margin: 100px auto 50px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        /* القائمة الجانبية */
+        .settings-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .settings-sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .settings-sidebar li {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #002d52;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-sidebar li:hover, .settings-sidebar li.active {
+            background: #f39c12;
+            color: white;
+        }
+
+        /* المحتوى الرئيسي */
+        .settings-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .settings-section h2 {
+            color: #002d52;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #f39c12;
+        }
+
+        .btn-save {
+            background: #002d52;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #f39c12;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="main-nav" style="background: #002d52; position: fixed; width: 100%; top: 0; z-index: 1000;">
+        <div class="nav-container">
+            <div class="logo">Novelda<span>Booking</span></div>
+            <a href="index.html" style="color: white; text-decoration: none;"><i class="fas fa-home"></i> Accueil</a>
+        </div>
+    </nav>
+
+    <div class="settings-container">
+        <aside class="settings-sidebar">
+            <ul>
+                <li class="active" onclick="showSection('profile', this)"><i class="fas fa-user"></i> Profil</li>
+                <li onclick="showSection('security', this)"><i class="fas fa-lock"></i> Sécurité</li>
+                <li onclick="showSection('preferences', this)"><i class="fas fa-cog"></i> Préférences</li>
+            </ul>
+        </aside>
+
+        <main class="settings-content">
+            
+            <section id="profile" class="settings-section active">
+                <h2>Informations Personnelles</h2>
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="set-name" placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label>E-mail</label>
+                    <input type="email" id="set-email" readonly style="background: #f9f9f9; cursor: not-allowed;">
+                </div>
+                <div class="form-group">
+                    <label>Numéro de téléphone</label>
+                    <input type="text" id="set-phone" placeholder="+213 -- -- -- --">
+                </div>
+                <button class="btn-save" onclick="saveProfile()">Enregistrer les modifications</button>
+            </section>
+
+            <section id="security" class="settings-section">
+                <h2>Sécurité du compte</h2>
+                <div class="form-group">
+                    <label>Ancien mot de passe</label>
+                    <input type="password" id="old-pass">
+                </div>
+                <div class="form-group">
+                    <label>Nouveau mot de passe</label>
+                    <input type="password" id="new-pass">
+                </div>
+                <button class="btn-save" onclick="updatePassword()">Mettre à jour le mot de passe</button>
+                <hr style="margin-top: 30px; border: 0.5px solid #eee;">
+                <button class="btn-delete" onclick="deleteAccount()">Supprimer mon compte</button>
+            </section>
+
+            <section id="preferences" class="settings-section">
+                <h2>Mes Préférences</h2>
+                <div class="form-group">
+                    <label>Destination préférée</label>
+                    <select id="pref-dest">
+                        <option value="saudi">Arabie Saoudite (Oumra)</option>
+                        <option value="turkey">Turquie</option>
+                        <option value="tunisia">Tunisie</option>
+                        <option value="europe">Europe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Type de voyage</label>
+                    <select id="pref-type">
+                        <option value="family">En Famille</option>
+                        <option value="solo">Seul</option>
+                        <option value="work">Professionnel</option>
+                    </select>
+                </div>
+                <button class="btn-save" onclick="savePreferences()">Sauvegarder</button>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // تحميل البيانات عند فتح الصفحة
+        window.onload = function() {
+            document.getElementById('set-name').value = localStorage.getItem('userName') || '';
+            document.getElementById('set-email').value = localStorage.getItem('userEmail') || '';
+            document.getElementById('set-phone').value = localStorage.getItem('userPhone') || '';
+        };
+
+        // التنقل بين الأقسام
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.settings-sidebar li').forEach(li => li.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // حفظ الملف الشخصي
+        function saveProfile() {
+            const newName = document.getElementById('set-name').value;
+            const newPhone = document.getElementById('set-phone').value;
+            
+            localStorage.setItem('userName', newName);
+            localStorage.setItem('userPhone', newPhone);
+            
+            alert("✅ Profil mis à jour avec succès !");
+            window.location.reload();
+        }
+
+        // تحديث كلمة المرور (تجريبي)
+        function updatePassword() {
+            const oldPass = document.getElementById('old-pass').value;
+            const newPass = document.getElementById('new-pass').value;
+            const storedPass = localStorage.getItem('userPass');
+
+            if (oldPass === storedPass) {
+                localStorage.setItem('userPass', newPass);
+                alert("✅ Mot de passe changé !");
+            } else {
+                alert("❌ L'ancien mot de passe est incorrect.");
+            }
+        }
+
+        // حذف الحساب
+        function deleteAccount() {
+            if (confirm("Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.")) {
+                localStorage.clear();
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+</body>
+</html>

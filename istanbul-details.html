@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Voyage Istanbul | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-color: #002d52;
+            --secondary-color: #f39c12;
+            --light-bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .trip-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-text h1 { font-size: 3rem; margin-bottom: 10px; text-transform: uppercase; }
+        .hero-text p { font-size: 1.2rem; background: var(--secondary-color); display: inline-block; padding: 5px 20px; border-radius: 50px; }
+
+        .container { max-width: 1100px; margin: -50px auto 50px; padding: 0 20px; }
+
+        .main-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) { .main-card { grid-template-columns: 1fr; } }
+
+        .section-title {
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin: 30px 0 20px;
+            font-size: 1.5rem;
+        }
+
+        /* Details List */
+        .details-list { list-style: none; padding: 0; }
+        .details-list li { margin-bottom: 15px; display: flex; align-items: center; font-size: 1.05rem; }
+        .details-list li i { color: var(--secondary-color); margin-right: 15px; width: 25px; font-size: 1.2rem; }
+
+        /* Pricing Table */
+        .price-box {
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .price-box.featured { border-color: var(--secondary-color); background: #fffdf9; }
+        .price-box h4 { margin: 0; color: var(--primary-color); }
+        .price-box .amount { font-size: 1.8rem; font-weight: bold; color: var(--secondary-color); margin: 10px 0; }
+        .price-box .unit { font-size: 0.9rem; color: #777; }
+
+        /* Sidebar Sticky */
+        .sidebar { position: sticky; top: 100px; height: fit-content; }
+        .booking-card {
+            background: var(--primary-color);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .btn-booking {
+            display: block;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-booking:hover { background: #e67e22; transform: translateY(-3px); }
+
+        .dates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .date-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="trip-hero">
+        <div class="hero-text">
+            <h1>Istanbul & Turquie</h1>
+            <p>Mars • Avril • Mai 2026</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-card">
+            <div class="content-area">
+                <a href="index.html" style="text-decoration: none; color: var(--primary-color); font-weight: bold;">
+                    <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                </a>
+
+                <h2 class="section-title">Inclusions du Voyage</h2>
+                <ul class="details-list">
+                    <li><i class="fas fa-plane-departure"></i> Vol Aller-Retour avec <strong>Turkish Airlines</strong> (Constantine)</li>
+                    <li><i class="fas fa-hotel"></i> Hébergement 08 Jours / 07 Nuits</li>
+                    <li><i class="fas fa-utensils"></i> Petit-déjeuner buffet inclus</li>
+                    <li><i class="fas fa-bus"></i> Transferts Aéroport - Hôtel - Aéroport</li>
+                    <li><i class="fas fa-map-marked-alt"></i> Programme de visites riche avec guide professionnel</li>
+                    <li><i class="fas fa-id-card"></i> Assistance durant tout le séjour</li>
+                </ul>
+
+                <h2 class="section-title">Dates de Départ 2026</h2>
+                <div class="dates-grid">
+                    <div class="date-item">25 Mars - 01 Avril</div>
+                    <div class="date-item">02 Avril - 09 Avril</div>
+                    <div class="date-item">16 Avril - 23 Avril</div>
+                    <div class="date-item">07 Mai - 14 Mai</div>
+                </div>
+
+                <h2 class="section-title">Tarifs par personne</h2>
+                <div style="display: grid; gap: 15px;">
+                    <div class="price-box featured">
+                        <h4>Hôtel 3* RIVER (ou similaire)</h4>
+                        <div class="amount">123.000 DA</div>
+                        <div class="unit">Par personne en chambre double</div>
+                    </div>
+                    <div class="price-box">
+                        <h4>Hôtel 4* OZER PALACE</h4>
+                        <div class="amount">128.000 DA</div>
+                        <div class="unit">Par personne en chambre double</div>
+                    </div>
+                    <div class="price-box">
+                        <h4>Hôtel 4* ALPIN DUE</h4>
+                        <div class="amount">130.000 DA</div>
+                        <div class="unit">Par personne en chambre double</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="booking-card">
+                    <i class="fas fa-clock" style="font-size: 2rem; margin-bottom: 15px;"></i>
+                    <h3>Réservez Vite !</h3>
+                    <p>Les places sont limitées pour la saison 2026.</p>
+                    <hr style="border: 0.5px solid rgba(255,255,255,0.2); margin: 20px 0;">
+                    <p><i class="fas fa-phone"></i> +213 776 09 06 04</p>
+                    <a href="https://wa.me/213776090604" class="btn-booking">
+                        <i class="fab fa-whatsapp"></i> Réserver via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 30px; color: #888;">
+        <p>&copy; 2026 Novelda Booking - Votre voyage commence ici.</p>
+    </footer>
+
+</body>
+</html>

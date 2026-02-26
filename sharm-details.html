@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Voyage Égypte | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #002d52;
+            --secondary-color: #f39c12;
+            --egypt-red: #c0392b;
+            --light-bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0; padding: 0; color: #333;
+        }
+
+        /* Hero Section */
+        .trip-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1539768942893-daf53e448371?q=80&w=2000&auto=format&fit=crop'); /* صورة الأهرامات والبحر */
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+
+        .hero-text h1 { font-size: 2.8rem; margin-bottom: 10px; text-transform: uppercase; }
+        .hero-text p { font-size: 1.2rem; background: var(--egypt-red); display: inline-block; padding: 5px 25px; border-radius: 50px; }
+
+        .container { max-width: 1150px; margin: -40px auto 50px; padding: 0 20px; }
+
+        .main-card {
+            background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px; display: grid; grid-template-columns: 2fr 1fr; gap: 30px;
+        }
+
+        @media (max-width: 850px) { .main-card { grid-template-columns: 1fr; } }
+
+        .section-title {
+            color: var(--primary-color); border-left: 5px solid var(--egypt-red);
+            padding-left: 15px; margin: 30px 0 20px; font-size: 1.4rem; font-weight: bold;
+        }
+
+        /* Plane Schedule */
+        .flight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .flight-item { background: #fff5f5; border: 1px dashed var(--egypt-red); padding: 15px; border-radius: 10px; text-align: center; }
+        .flight-item i { color: var(--egypt-red); font-size: 1.2rem; margin-bottom: 5px; }
+
+        /* Inclusion Cards */
+        .inc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .inc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; line-height: 1.4; }
+        .inc-item i { color: #27ae60; margin-top: 3px; }
+
+        /* Pricing Table */
+        .table-wrapper { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th { background: var(--primary-color); color: white; padding: 12px; text-align: left; font-size: 0.9rem; }
+        td { padding: 12px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        tr:hover { background: #f9f9f9; }
+        .price-tag { font-weight: bold; color: var(--egypt-red); }
+
+        /* Sidebar */
+        .sidebar { position: sticky; top: 20px; height: fit-content; }
+        .booking-card {
+            background: var(--primary-color); color: white; padding: 25px;
+            border-radius: 15px; text-align: center;
+        }
+        .btn-whatsapp {
+            display: block; background: #25d366; color: white; text-decoration: none;
+            padding: 15px; border-radius: 10px; font-weight: bold; margin-top: 15px; transition: 0.3s;
+        }
+        .btn-whatsapp:hover { background: #1ebd5b; transform: translateY(-3px); }
+
+    </style>
+</head>
+<body>
+
+    <header class="trip-hero">
+        <div class="hero-text">
+            <h1>Le Caire & Sharm El Sheikh</h1>
+            <p>Saison Avril - Mai 2026</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-card">
+            <div class="content">
+                <a href="index.html" style="text-decoration:none; color:var(--primary-color); font-weight:bold;">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+
+                <h2 class="section-title">Dates de Départ (Alger)</h2>
+                <div class="flight-grid">
+                    <div class="flight-item"><i class="fas fa-calendar-check"></i><br>05 Avril 2026</div>
+                    <div class="flight-item"><i class="fas fa-calendar-check"></i><br>19 Avril 2026</div>
+                    <div class="flight-item"><i class="fas fa-calendar-check"></i><br>01 Mai 2026</div>
+                    <div class="flight-item"><i class="fas fa-calendar-check"></i><br>09 Mai 2026</div>
+                </div>
+
+                <h2 class="section-title">Le Programme inclut</h2>
+                <div class="inc-grid">
+                    <div class="inc-item"><i class="fas fa-check"></i><span>Vol International & Domestique (EgyptAir)</span></div>
+                    <div class="inc-item"><i class="fas fa-check"></i><span>Lettre de garantie pour le Visa</span></div>
+                    <div class="inc-item"><i class="fas fa-check"></i><span>05 Nuits à Sharm (All Inclusive Soft)</span></div>
+                    <div class="inc-item"><i class="fas fa-check"></i><span>02 Nuits au Caire (Petit-déjeuner)</span></div>
+                    <div class="inc-item"><i class="fas fa-check"></i><span>Excursions au Caire (Pyramides, Sphinx, Khan Khalili)</span></div>
+                    <div class="inc-item"><i class="fas fa-check"></i><span>Dîner Croisière sur le Nil avec spectacle</span></div>
+                </div>
+
+                <h2 class="section-title">Tarification par Hôtel</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hôtel (Sharm)</th>
+                                <th>Double</th>
+                                <th>Triple</th>
+                                <th>Single</th>
+                                <th>1er Enf</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tivoli Aqua Park 4*</td>
+                                <td class="price-tag">180.000 DA</td>
+                                <td>176.000 DA</td>
+                                <td>210.000 DA</td>
+                                <td>115.000 DA</td>
+                            </tr>
+                            <tr>
+                                <td>Verginia Aqua Park 4*</td>
+                                <td class="price-tag">185.000 DA</td>
+                                <td>183.000 DA</td>
+                                <td>220.000 DA</td>
+                                <td>115.000 DA</td>
+                            </tr>
+                            <tr>
+                                <td>Rehana Aqua Park 4*</td>
+                                <td class="price-tag">205.000 DA</td>
+                                <td>202.000 DA</td>
+                                <td>245.000 DA</td>
+                                <td>115.000 DA</td>
+                            </tr>
+                            <tr>
+                                <td>Rehana Royal Beach 5*</td>
+                                <td class="price-tag">230.000 DA</td>
+                                <td>227.000 DA</td>
+                                <td>267.000 DA</td>
+                                <td>115.000 DA</td>
+                            </tr>
+                            <tr>
+                                <td>Charmillion Club 5*</td>
+                                <td class="price-tag">255.000 DA</td>
+                                <td>250.000 DA</td>
+                                <td>320.000 DA</td>
+                                <td>115.000 DA</td>
+                            </tr>
+                            <tr>
+                                <td>Pickalbatros Chaine 5*</td>
+                                <td class="price-tag">306.000 DA</td>
+                                <td>303.000 DA</td>
+                                <td>460.000 DA</td>
+                                <td>115.000 DA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p style="font-size: 0.8rem; color: #777; margin-top: 15px;">* Bébé moins de 2 ans : 25.000 DA | Visa 25$ à payer sur place.</p>
+            </div>
+
+            <div class="sidebar">
+                <div class="booking-card">
+                    <h3>Réserver maintenant</h3>
+                    <p>Profitez de nos offres combinées Caire + Détente à Sharm El Sheikh.</p>
+                    <hr style="opacity: 0.2;">
+                    <p><i class="fas fa-phone-alt"></i> +213 776 09 06 04</p>
+                    <a href="https://wa.me/213776090604" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Booking
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 20px; color: #999; font-size: 0.9rem;">
+        &copy; 2026 Novelda Booking - Agence de Voyage & Tourisme
+    </footer>
+
+</body>
+</html>

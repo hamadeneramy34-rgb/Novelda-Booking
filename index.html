@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="google-site-verification" content="Vt42XSSuUzIo0D85PpswH0R5sTmb4J3y-H_VJ2ulRic" />
+
+    <title>Novelda Booking | Agence de Voyage</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("pOP2SW-fRLGKMDiHF"); 
+        })();
+    </script>
+
+    <style>
+        /* --- شاشة التحميل --- */
+        #loader-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 45, 82, 0.95); display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10000; color: white; font-family: sans-serif;
+        }
+        .spinner {
+            width: 60px; height: 60px; border: 6px solid #f3f3f3;
+            border-top: 6px solid #f39c12; border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- زر الواتساب العائم --- */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25d366;
+            color: #FFF; border-radius: 50px; text-align: center; font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 1000;
+            width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: 0.3s;
+        }
+
+        /* --- تنسيق شريط التنقل --- */
+        .nav-container {
+            max-width: 1300px; 
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #002d52;
+            transition: 0.3s;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-links li a:hover {
+            color: #f39c12;
+        }
+        .nav-links li a.active {
+            color: #f39c12;
+            border-bottom: 2px solid #f39c12;
+        }
+
+        /* --- تنسيق محرك البحث السريع المطور --- */
+        .search-container {
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            background: white;
+            padding: 25px; 
+            border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 1100px; 
+            margin: 30px auto 0; 
+            align-items: flex-end; 
+            text-align: left;
+            border-bottom: 4px solid #f39c12;
+        }
+        .search-item { flex: 1; min-width: 220px; display: flex; flex-direction: column; }
+        .search-item label { font-weight: bold; color: #002d52; margin-bottom: 10px; font-size: 15px; }
+        .search-item label i { color: #f39c12; margin-right: 5px; }
+        
+        .search-item input[type="text"], 
+        .search-item select { 
+            padding: 12px 15px; 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            font-size: 15px; 
+            height: 50px; 
+            outline: none;
+            transition: 0.3s;
+            color: #333;
+        }
+        .search-item input[type="text"]:focus, 
+        .search-item select:focus { 
+            border-color: #f39c12; 
+            background-color: #fffaf0;
+        }
+
+        .search-btn { 
+            height: 50px; 
+            padding: 0 40px; 
+            background: #f39c12; 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: bold; 
+            font-size: 16px;
+            cursor: pointer; 
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .search-btn:hover { 
+            background: #002d52; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* --- شريط الرسالة الترحيبية --- */
+        .promo-bar {
+            background: linear-gradient(90deg, #f39c12, #e67e22);
+            color: white; padding: 8px 0; font-size: 14px; font-weight: bold;
+            text-align: center; position: relative; z-index: 10001; overflow: hidden;
+        }
+        .promo-content { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; }
+        .promo-bar:hover .promo-content { animation-play-state: paused; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* --- قسم الدعم --- */
+        .support-section { padding: 60px 50px; background: #002d52; color: white; text-align: center; }
+        .support-title { font-size: 32px; margin-bottom: 40px; font-weight: bold; color: #f39c12; }
+        .support-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .support-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px; border-radius: 12px; width: 280px; transition: 0.3s;
+        }
+        .support-box:hover { background: #f39c12; transform: translateY(-5px); color: #002d52; }
+        .support-box i { font-size: 40px; margin-bottom: 20px; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 45, 82, 0.8); display: none; justify-content: center;
+            align-items: center; z-index: 20000; backdrop-filter: blur(5px);
+        }
+        .support-modal {
+            background: white; width: 90%; max-width: 600px; border-radius: 20px;
+            overflow: hidden; box-shadow: 0 15px 50px rgba(0,0,0,0.4); 
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f39c12;
+        }
+        @keyframes modalPop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .modal-header {
+            padding: 20px; background: #f39c12; color: white;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-header h3 { font-size: 20px; margin: 0; color: white; }
+        .close-modal { cursor: pointer; font-size: 28px; color: white; font-weight: bold; }
+        .modal-body { padding: 25px; }
+        .modal-row { display: flex; gap: 15px; margin-bottom: 15px; }
+        .modal-group { flex: 1; display: flex; flex-direction: column; }
+        .modal-input {
+            padding: 12px; border: 2px solid #eee; border-radius: 10px; outline: none; font-size: 14px; transition: 0.3s;
+        }
+        .modal-input:focus { border-color: #f39c12; }
+        .modal-textarea {
+            width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 10px;
+            outline: none; font-size: 14px; height: 120px; resize: none; transition: 0.3s;
+        }
+        .modal-textarea:focus { border-color: #f39c12; }
+        .modal-footer {
+            padding: 15px 25px; background: #f9f9f9; display: flex; justify-content: flex-end; gap: 10px;
+        }
+        .btn-cancel { padding: 10px 25px; background: #ddd; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-submit { padding: 10px 25px; background: #002d52; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-submit:hover { background: #f39c12; }
+    </style>
+</head>
+<body>
+
+    <div class="promo-bar">
+        <div class="promo-content">
+            <span><i class="fas fa-hand-holding-heart"></i> Bienvenue chez Novelda Booking - Votre agence de voyage de confiance à Bordj Bou Arreridj !</span>
+            <span style="margin-left: 50px;"><i class="fas fa-star"></i> Nous sommes ravis de vous accueillir pour organiser vos plus beaux voyages en 2026.</span>
+        </div>
+    </div>
+
+    <div id="loader-overlay">
+        <div class="spinner"></div>
+        <div id="loader-text" class="loading-text">Recherche en cours...</div>
+    </div>
+
+    <a href="https://wa.me/213776090604" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <header class="top-bar">
+        <div class="contact-info">
+            <span><i class="fas fa-phone"></i> +213 776 09 06 04</span>
+            <span style="margin-left: 15px;"><i class="fas fa-phone"></i> +213 673 00 81 08</span>
+        </div>
+        <div class="social-icons">
+            <i class="fab fa-facebook-f"></i> <i class="fab fa-instagram"></i> <i class="fab fa-linkedin-in"></i>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">Novelda<span>Booking</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="visa-electronique.html"><i class="fas fa-passport"></i> Visa Électronique</a></li>
+                <li><a href="visa-classique.html"><i class="fas fa-file-invoice"></i> Visa Classique</a></li>
+                <li><a href="documents.html"><i class="fas fa-file-pdf"></i> Mes Documents</a></li>
+                <li><a href="oumra-details.html"><i class="fas fa-kaaba"></i> Oumra</a></li>
+                <li><a href="voyages-organises.html"><i class="fas fa-map-marked-alt"></i> Voyages Organisés</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> À propos</a></li>
+                <li><a onclick="openSupportModal()"><i class="fas fa-headset"></i> Support Client</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Voyagez en toute sérénité en 2026</h1>
+                <p>Découvrez le monde avec Novelda Booking aux meilleurs prix</p>
+
+                <div class="search-container">
+                    <div class="search-item">
+                        <label><i class="fas fa-search-location"></i> Destination</label>
+                        <input type="text" id="destination" placeholder="Où voulez-vous aller ?" required>
+                    </div>
+
+                    <div class="search-item">
+                        <label><i class="fas fa-concierge-bell"></i> Type de Service</label>
+                        <select id="serviceType">
+                            <option value="voyage-org">Voyages Organisés</option>
+                            <option value="visa-e">Visa Électronique</option>
+                            <option value="visa-c" selected>Visa Classique</option>
+                            <option value="oumra">Voyages Oumra</option>
+                            <option value="documents">Mes Documents</option>
+                        </select>
+                    </div>
+                    
+                    <button class="search-btn" onclick="executeSearch()">
+                        <i class="fas fa-search"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trips-section">
+        <h2 class="section-title">Nos Meilleures Offres</h2>
+        <div class="trips-container">
+            <div class="trip-card">
+                <div class="trip-image">
+                    <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=500&q=80" alt="Oumra">
+                    <span class="price">180.000 DA</span>
+                </div>
+                <div class="trip-info">
+                    <h3>Oumra 2026</h3> 
+                    <p><i class="fas fa-hotel"></i> Hôtel 5* Premium</p>
+                    <p><i class="fas fa-calendar-alt"></i> 15 Jours</p>
+                    <button class="btn-details" onclick="window.location.href='oumra-details.html'">Détails</button>
+                </div>
+            </div>
+
+            <div class="trip-card">
+                <div class="trip-image">
+                    <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=500&q=80" alt="Turquie">
+                    <span class="price">165.000 DA</span>
+                </div>
+                <div class="trip-info">
+                    <h3>Istanbul Organisé</h3>
+                    <p><i class="fas fa-bus"></i> Pack Complet</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Guide + Excursions</p>
+                    <button class="btn-details" onclick="window.location.href='istanbul-details.html'">Détails</button>
+                </div>
+            </div>
+
+            <div class="trip-card">
+                <div class="trip-image">
+                    <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=500&q=80" alt="Sharm El Sheikh">
+                    <span class="price">195.000 DA</span>
+                </div>
+                <div class="trip-info">
+                    <h3>Sharm El Sheikh</h3>
+                    <p><i class="fas fa-bus"></i> Pack Complet</p>
+                    <p><i class="fas fa-clock"></i> Guide + Excursions</p>
+                    <button class="btn-details" onclick="window.location.href='sharm-details.html'">Détails</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="support-section">
+        <h2 class="support-title">Support Client & Assistance</h2>
+        <div class="support-grid">
+            <div class="support-box">
+                <i class="fas fa-headset"></i>
+                <h3>Assistance 24/7</h3>
+                <p>Besoin d'aide ? Appelez-nous au +213 776 09 06 04.</p>
+            </div>
+            <div class="support-box">
+                <i class="fas fa-envelope-open-text"></i>
+                <h3>Support par Email</h3>
+                <p>Envoyez vos questions à support@noveldabooking.com</p>
+            </div>
+            <div class="support-box">
+                <i class="fas fa-user-shield"></i>
+                <h3>Assistance Physique</h3>
+                <p>Visitez notre agence à Bordj Bou Arreridj.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="supportModal">
+        <div class="support-modal">
+            <div class="modal-header">
+                <h3>Créer un nouveau ticket</h3>
+                <span class="close-modal" onclick="closeSupportModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-row">
+                    <div class="modal-group">
+                        <select class="modal-input" id="supportService">
+                            <option value="">Service concerné*</option>
+                            <option value="visa">Visa</option>
+                            <option value="hotel">Hôtel</option>
+                            <option value="oumra">Oumra</option>
+                            <option value="voyage">Voyage Organisé</option>
+                        </select>
+                    </div>
+                    <div class="modal-group">
+                        <input type="text" class="modal-input" id="supportRef" placeholder="Référence (facultative)">
+                    </div>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" class="modal-input" id="supportSubject" style="width:100%; box-sizing:border-box;" placeholder="Sujet*">
+                </div>
+                <div>
+                    <textarea class="modal-textarea" id="supportMsg" style="width:100%; box-sizing:border-box;" placeholder="Votre message ici*"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeSupportModal()">Fermer</button>
+                <button class="btn-submit" id="btnSubmitTicket" onclick="sendSupportEmail()">Créer le ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="logo">Novelda<span>Booking</span></div>
+                <p>Votre partenaire de confiance pour des voyages inoubliables.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Bordj Bou Arreridj, en face de la Maison de la Culture</p>
+                <p><i class="fas fa-phone"></i> +213 776 09 06 04</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Novelda Booking - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openSupportModal() {
+            document.getElementById('supportModal').style.display = 'flex';
+        }
+
+        function closeSupportModal() {
+            document.getElementById('supportModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('supportModal');
+            if (event.target == modal) {
+                closeSupportModal();
+            }
+        }
+
+        function executeSearch() {
+            const dest = document.getElementById('destination').value;
+            const service = document.getElementById('serviceType').value;
+            if (!dest) { alert("Veuillez saisir votre destination (Où voulez-vous aller ?)"); return; }
+            
+            document.getElementById('loader-overlay').style.display = 'flex';
+            setTimeout(() => {
+                let url = "";
+                if (service === "oumra") url = "oumra-details.html";
+                else if (service === "visa-e") url = "visa-electronique.html";
+                else if (service === "visa-c") url = "visa-classique.html";
+                else if (service === "voyage-org") url = "voyages-organises.html";
+                else if (service === "documents") url = "documents.html";
+                
+                window.location.href = url + "?dest=" + encodeURIComponent(dest);
+            }, 1200);
+        }
+
+        function sendSupportEmail() {
+            const service = document.getElementById('supportService').value;
+            const ref = document.getElementById('supportRef').value || "Non spécifiée";
+            const subject = document.getElementById('supportSubject').value;
+            const message = document.getElementById('supportMsg').value;
+            const btn = document.getElementById('btnSubmitTicket');
+
+            if (!service || !subject || !message) {
+                alert("Veuillez remplir les champs obligatoires (*)");
+                return;
+            }
+
+            btn.innerText = "Envoi en cours...";
+            btn.disabled = true;
+
+            const templateParams = {
+                service: service,
+                reference: ref,
+                subject: subject,
+                message: message
+            };
+
+            emailjs.send("service_8hygx3b", "template_6zprye9", templateParams)
+                .then(function(response) {
+                    alert("✅ Votre ticket a été envoyé avec succès !");
+                    closeSupportModal();
+                    document.getElementById('supportSubject').value = "";
+                    document.getElementById('supportMsg').value = "";
+                    btn.innerText = "Créer le ticket";
+                    btn.disabled = false;
+                }, function(error) {
+                    alert("❌ Erreur lors de l'envoi.");
+                    btn.innerText = "Créer le ticket";
+                    btn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>

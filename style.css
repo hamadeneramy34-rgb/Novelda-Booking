@@ -1,0 +1,463 @@
+/* =========================================
+   1. Paramètres Généraux (الإعدادات العامة)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #d6e0f0 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* =========================================
+   [إضافة] شريط العروض العاجلة (Promo Bar)
+   ========================================= */
+.promo-bar {
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    color: white;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    position: relative;
+    z-index: 10001;
+    overflow: hidden;
+}
+
+.promo-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+}
+
+.promo-bar:hover .promo-content {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.promo-bar i {
+    margin: 0 10px;
+}
+
+/* =========================================
+   2. Top Bar (الشريط العلوي)
+   ========================================= */
+.top-bar {
+    background-color: #002d52;
+    color: white;
+    padding: 10px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contact-info span {
+    margin-right: 20px;
+    font-size: 14px;
+}
+
+.social-icons i {
+    margin-left: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.social-icons i:hover { 
+    color: #f39c12; 
+}
+
+/* =========================================
+   3. Navbar (قائمة التنقل والشعار)
+   ========================================= */
+.main-nav {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #002d52;
+    text-decoration: none;
+}
+
+.logo span { color: #f39c12; }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a.active { 
+    color: #002d52; 
+    border-bottom: 2px solid #f39c12; 
+}
+
+/* --- Dropdown & Submenu (تنسيق القوائم المنسدلة والفرعية) --- */
+.dropdown { position: relative; }
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: white;
+    top: 100%;
+    left: 0;
+    width: 220px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    list-style: none;
+    padding: 10px 0;
+    z-index: 1000;
+    border-radius: 0 0 8px 8px;
+    overflow: visible; 
+}
+
+.dropdown:hover .dropdown-menu { display: block; }
+
+.dropdown-menu li a { 
+    padding: 12px 20px; 
+    display: block; 
+    color: #333; 
+    text-decoration: none; 
+    transition: 0.3s;
+}
+
+.dropdown-menu li a:hover { background: #f8f9fa; color: #f39c12; }
+
+.dropdown-submenu { position: relative; }
+
+.dropdown-submenu .submenu {
+    display: none;
+    position: absolute;
+    left: 100%; 
+    top: 0;
+    background: white;
+    width: 240px;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+    list-style: none;
+    padding: 10px 0;
+    border-radius: 0 8px 8px 8px;
+    border-left: 3px solid #f39c12; 
+}
+
+.dropdown-submenu:hover .submenu { display: block; }
+
+.dest-list {
+    display: block;
+    font-size: 11px;
+    color: #f39c12;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.sub-icon {
+    font-size: 10px;
+    float: right;
+    margin-top: 5px;
+    color: #ccc;
+}
+
+.btn-connect {
+    background-color: #f39c12;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-connect:hover { background-color: #d68910; }
+
+/* ========================================================
+   [التعديل] تنسيق قائمة الملف الشخصي (Mon Profil Dropdown)
+   ======================================================== */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-btn {
+    background: #002d52;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.profile-btn:hover {
+    background: #f39c12;
+}
+
+.dropdown-profile-content {
+    display: none; /* مخفية افتراضياً وتظهر عن طريق الـ JS */
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+    z-index: 10000;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+    border: 1px solid #f39c12;
+}
+
+.dropdown-profile-content span {
+    display: block;
+    padding: 15px;
+    color: #002d52;
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: 1px solid #f1f1f1;
+    background: #fdfaf5;
+}
+
+.dropdown-profile-content a {
+    color: #e74c3c;
+    padding: 12px 15px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.dropdown-profile-content a:hover {
+    background-color: #fff5f4;
+    padding-left: 20px;
+}
+
+/* الكلاس الذي سيضيفه الـ JavaScript عند الضغط */
+.show-profile { 
+    display: block !important; 
+}
+
+/* =========================================
+   4. Hero Section (جبال الألب والبحث)
+   ========================================= */
+.hero-section {
+    background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 550px;
+}
+
+.hero-overlay {
+    background: rgba(0, 45, 82, 0.4);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.search-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    color: #333;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.search-item { display: flex; flex-direction: column; text-align: left; }
+.search-item label { font-weight: bold; margin-bottom: 8px; color: #002d52; font-size: 14px; }
+.search-item input, .search-item select { padding: 12px; border: 1px solid #ddd; border-radius: 5px; width: 200px; }
+
+.search-btn {
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    padding: 0 35px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    height: 45px;
+    align-self: flex-end;
+    transition: 0.3s;
+}
+
+/* =========================================
+   5. Trips Section (قسم الرحلات)
+   ========================================= */
+.trips-section {
+    padding: 80px 50px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    margin: 40px 50px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.section-title {
+    text-align: center;
+    color: #002d52;
+    font-size: 36px;
+    margin-bottom: 50px;
+    font-weight: 800;
+}
+
+.trips-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.trip-card {
+    background: white;
+    width: 320px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.4s ease;
+}
+
+.trip-card:hover { 
+    transform: translateY(-15px); 
+    box-shadow: 0 20px 40px rgba(0, 45, 82, 0.2);
+}
+
+.trip-image { position: relative; height: 200px; }
+.trip-image img { width: 100%; height: 100%; object-fit: cover; }
+.trip-image .price {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: #f39c12;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.trip-info { padding: 25px; }
+.trip-info h3 { color: #002d52; margin-bottom: 12px; font-size: 22px; }
+.trip-info p { color: #555; font-size: 15px; margin-bottom: 10px; }
+.trip-info i { color: #f39c12; margin-right: 8px; }
+
+.btn-details {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #002d52;
+    color: #002d52;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-details:hover { background: #002d52; color: white; }
+
+/* =========================================
+   6. Footer Section (أسفل الصفحة)
+   ========================================= */
+.main-footer {
+    background-color: #001a30;
+    color: white;
+    padding: 60px 0 30px 0;
+}
+
+.footer-container {
+    width: 85%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-about, .footer-links, .footer-contact {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-about p { margin-top: 15px; color: #bdc3c7; line-height: 1.8; }
+
+.footer-social a {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    margin-top: 25px;
+    margin-right: 12px;
+    text-decoration: none;
+}
+
+.footer-social a:hover { background: #f39c12; transform: translateY(-5px); }
+
+.footer-links h3, .footer-contact h3 {
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f39c12;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links ul li { margin-bottom: 12px; }
+.footer-links ul li a { color: #bdc3c7; text-decoration: none; transition: 0.3s; }
+.footer-links ul li a:hover { color: #f39c12; padding-left: 10px; }
+
+.footer-contact p { margin-bottom: 18px; color: #bdc3c7; }
+.footer-contact i { color: #f69f12; margin-right: 12px; }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    color: #7f8c8d;
+}

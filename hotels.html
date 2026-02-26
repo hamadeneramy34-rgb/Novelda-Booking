@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôtels en Algérie | Premium Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #002d52;
+            --secondary: #f39c12;
+            --accent: #e67e22;
+            --bg-body: #f0f4f8;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+        body { background-color: var(--bg-body); color: #333; }
+
+        /* --- Header Section --- */
+        .hero-header {
+            background: linear-gradient(rgba(0,45,82,0.8), rgba(0,45,82,0.8)), url('https://images.unsplash.com/photo-1551882547-ff43c639f675?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            padding: 60px 20px; text-align: center; color: white;
+        }
+
+        .hero-header h1 { font-size: 32px; margin-bottom: 10px; }
+
+        /* --- Search Bar PRO --- */
+        .search-container-pro {
+            max-width: 1250px;
+            margin: -40px auto 40px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+            align-items: flex-end;
+        }
+
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-size: 12px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 5px; }
+        .input-group label i { color: var(--secondary); }
+
+        .input-group select, .input-group input {
+            padding: 12px; border: 1.5px solid #eee; border-radius: 10px;
+            outline: none; transition: 0.3s; background: #f9f9f9; font-size: 13px;
+        }
+
+        .input-group select:focus, .input-group input:focus { border-color: var(--secondary); background: white; }
+
+        /* حاسبة الليالي */
+        .nights-badge {
+            background: #fff9e6; border: 1px dashed var(--secondary);
+            border-radius: 10px; padding: 10px; text-align: center;
+            display: none; flex-direction: column;
+        }
+
+        .btn-search-pro {
+            background: var(--secondary); color: white; border: none;
+            padding: 15px; border-radius: 10px; font-weight: 800;
+            cursor: pointer; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-search-pro:hover { background: var(--accent); transform: translateY(-2px); }
+
+        /* --- Main Layout --- */
+        .main-content {
+            max-width: 1250px; margin: 0 auto; display: grid;
+            grid-template-columns: 280px 1fr; gap: 30px; padding: 20px;
+        }
+
+        .sidebar { background: white; padding: 25px; border-radius: 20px; box-shadow: var(--shadow); height: fit-content; }
+        .filter-section { margin-bottom: 30px; }
+        .filter-section h3 { font-size: 16px; margin-bottom: 15px; color: var(--primary); border-left: 4px solid var(--secondary); padding-left: 10px; }
+        .check-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; cursor: pointer; }
+
+        /* --- Hotel Card PRO --- */
+        .hotel-card-pro {
+            background: white; border-radius: 20px; display: flex; overflow: hidden;
+            margin-bottom: 25px; box-shadow: var(--shadow); transition: 0.4s;
+            border: 1px solid transparent;
+        }
+        .hotel-card-pro:hover { transform: scale(1.01); border-color: var(--secondary); }
+        .img-box { width: 320px; position: relative; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .badge-premium { position: absolute; top: 15px; left: 15px; background: var(--primary); color: white; padding: 6px 12px; border-radius: 50px; font-size: 11px; font-weight: bold; }
+
+        .details-box { padding: 25px; flex: 1; display: flex; flex-direction: column; }
+        .details-box h2 { color: var(--primary); font-size: 22px; margin-bottom: 8px; }
+        .stars-pro { color: #ffc107; font-size: 14px; margin-bottom: 10px; }
+        .location-pro { font-size: 14px; color: #666; margin-bottom: 15px; }
+        .tags-pro { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tag { background: #f0f4f8; padding: 5px 10px; border-radius: 5px; font-size: 12px; color: var(--primary); }
+
+        .price-box-pro {
+            width: 220px; background: #fafafa; padding: 25px;
+            border-left: 1px solid #eee; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .current-price { font-size: 26px; font-weight: 900; color: var(--primary); margin: 5px 0; }
+        .da-unit { color: var(--secondary); font-size: 14px; font-weight: bold; }
+
+        @media (max-width: 950px) {
+            .main-content { grid-template-columns: 1fr; }
+            .hotel-card-pro { flex-direction: column; }
+            .img-box { width: 100%; height: 220px; }
+            .price-box-pro { width: 100%; border-left: none; border-top: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-header">
+        <h1>Trouvez votre hôtel idéal en Algérie</h1>
+        <p>Plus de 500 établissements vérifiés dans les 58 wilayas</p>
+    </header>
+
+    <section class="search-container-pro">
+        <div class="input-group">
+            <label><i class="fas fa-city"></i> Wilaya (58)</label>
+            <select id="wilaya">
+                <option value="01">01 - Adrar</option><option value="02">02 - Chlef</option><option value="03">03 - Laghouat</option><option value="04">04 - Oum El Bouaghi</option><option value="05">05 - Batna</option><option value="06">06 - Béjaïa</option><option value="07">07 - Biskra</option><option value="08">08 - Béchar</option><option value="09">09 - Blida</option><option value="10">10 - Bouira</option><option value="11">11 - Tamanrasset</option><option value="12">12 - Tébessa</option><option value="13">13 - Tlemcen</option><option value="14">14 - Tiaret</option><option value="15">15 - Tizi Ouzou</option><option value="16" selected>16 - Alger</option><option value="17">17 - Djelfa</option><option value="18">18 - Jijel</option><option value="19">19 - Sétif</option><option value="20">20 - Saïda</option><option value="21">21 - Skikda</option><option value="22">22 - Sidi Bel Abbès</option><option value="23">23 - Annaba</option><option value="24">24 - Guelma</option><option value="25">25 - Constantine</option><option value="26">26 - Médéa</option><option value="27">27 - Mostaganem</option><option value="28">28 - M'Sila</option><option value="29">29 - Mascara</option><option value="30">30 - Ouargla</option><option value="31">31 - Oran</option><option value="32">32 - El Bayadh</option><option value="33">33 - Illizi</option><option value="34">34 - Bordj Bou Arreridj</option><option value="35">35 - Boumerdès</option><option value="36">36 - El Tarf</option><option value="37">37 - Tindouf</option><option value="38">38 - Tissemsilt</option><option value="39">39 - El Oued</option><option value="40">40 - Khenchela</option><option value="41">41 - Souk Ahras</option><option value="42">42 - Tipaza</option><option value="43">43 - Mila</option><option value="44">44 - Aïn Defla</option><option value="45">45 - Naâma</option><option value="46">46 - Aïn Témouchent</option><option value="47">47 - Ghardaïa</option><option value="48">48 - Relizane</option><option value="49">49 - El M'Ghair</option><option value="50">50 - El Meniaa</option><option value="51">51 - Ouled Djellal</option><option value="52">52 - Bordj Baji Mokhtar</option><option value="53">53 - Béni Abbès</option><option value="54">54 - Timimoun</option><option value="55">55 - Touggourt</option><option value="56">56 - Djanet</option><option value="57">57 - In Salah</option><option value="58">58 - In Guezzam</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-calendar-check"></i> Arrivée</label>
+            <input type="date" id="date-in" onchange="calculateNights()">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-calendar-times"></i> Départ</label>
+            <input type="date" id="date-out" onchange="calculateNights()">
+        </div>
+
+        <div class="nights-badge" id="nights-display">
+            <span id="total-nights" style="font-weight: 900; color: var(--accent); font-size: 16px;">0</span>
+            <span style="font-size: 10px; font-weight: bold; color: var(--primary);">NUITS</span>
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-users"></i> Personnes (Max 6)</label>
+            <select id="people">
+                <option value="1">1 Personne</option>
+                <option value="2" selected>2 Personnes</option>
+                <option value="3">3 Personnes</option>
+                <option value="4">4 Personnes</option>
+                <option value="5">5 Personnes</option>
+                <option value="6">6 Personnes</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-child"></i> Enfants</label>
+            <select id="kids" onchange="showAgeInputs()">
+                <option value="0">Aucun</option>
+                <option value="1">1 Enfant</option>
+                <option value="2">2 Enfants</option>
+                <option value="3">3 Enfants</option>
+            </select>
+        </div>
+
+        <div class="input-group" id="kids-age-container" style="display:none;">
+            <label>Âge(s)</label>
+            <input type="text" placeholder="Ex: 4, 8">
+        </div>
+
+        <button class="btn-search-pro">Rechercher</button>
+    </section>
+
+    <div class="main-content">
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3>Classification</h3>
+                <label class="check-item"><input type="checkbox"> 5 Étoiles</label>
+                <label class="check-item"><input type="checkbox"> 4 Étoiles</label>
+                <label class="check-item"><input type="checkbox"> 3 Étoiles</label>
+            </div>
+        </aside>
+
+        <main>
+            <div class="hotel-card-pro">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070" alt="Hotel">
+                    <span class="badge-premium">Certifié Novelda</span>
+                </div>
+                <div class="details-box">
+                    <h2>Sheraton Club des Pins</h2>
+                    <div class="stars-pro"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="location-pro"><i class="fas fa-map-marker-alt"></i> Alger, Algérie</p>
+                    <div class="tags-pro"><span class="tag">WiFi</span><span class="tag">Piscine</span><span class="tag">Plage</span></div>
+                </div>
+                <div class="price-box-pro">
+                    <span class="current-price">24.500</span>
+                    <span class="da-unit">DA / NUIT</span>
+                    <button class="btn-search-pro" style="width:100%; margin-top:15px;" onclick="book('Sheraton Alger')">Réserver</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function calculateNights() {
+            const d1 = new Date(document.getElementById('date-in').value);
+            const d2 = new Date(document.getElementById('date-out').value);
+            const badge = document.getElementById('nights-display');
+            const span = document.getElementById('total-nights');
+
+            if (d1 && d2 && d2 > d1) {
+                const diff = Math.ceil(Math.abs(d2 - d1) / (1000 * 60 * 60 * 24));
+                badge.style.display = 'flex';
+                span.innerText = diff;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function showAgeInputs() {
+            const kids = document.getElementById('kids').value;
+            const container = document.getElementById('kids-age-container');
+            container.style.display = (kids > 0) ? 'flex' : 'none';
+        }
+
+        function book(hotelName) {
+            const wilaya = document.getElementById('wilaya').options[document.getElementById('wilaya').selectedIndex].text;
+            const nights = document.getElementById('total-nights').innerText;
+            const people = document.getElementById('people').value;
+
+            const msg = `Bonjour, je souhaite réserver :\nHôtel : ${hotelName}\nVille : ${wilaya}\nNuits : ${nights}\nPersonnes : ${people}`;
+            window.open(`https://wa.me/213XXXXXXXXX?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السياحة الداخلية | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #002d52;
+            --secondary: #f39c12;
+            --success: #27ae60;
+            --bg-light: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 45, 82, 0.8), rgba(0, 45, 82, 0.8)), 
+                        url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Algeria_Sahara.jpg/1200px-Algeria_Sahara.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 2.8rem; margin: 0; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; color: var(--secondary); margin-top: 10px; }
+
+        .container { max-width: 1200px; margin: -40px auto 50px; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card-img { width: 100%; height: 230px; object-fit: cover; }
+
+        .card-body { padding: 25px; flex-grow: 1; }
+        .card-body h2 { color: var(--primary); margin: 0 0 15px; font-size: 1.6rem; }
+
+        .specs { list-style: none; padding: 0; margin: 0; }
+        .specs li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; color: #555; font-size: 0.95rem; }
+        .specs i { color: var(--secondary); font-size: 1.1rem; width: 20px; text-align: center; }
+
+        .card-footer {
+            padding: 20px 25px;
+            border-top: 1px solid #eee;
+            background: #fafafa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price { font-size: 1.6rem; font-weight: 800; color: var(--success); }
+        .price span { font-size: 0.8rem; color: #888; }
+
+        .btn-book {
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-book:hover { background: var(--secondary); }
+
+        .badge {
+            position: absolute; top: 15px; right: 15px;
+            background: var(--secondary); color: white;
+            padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>اكتشف كنوز الجزائر</h1>
+        <p>رحلات منظمة لأجمل الوجهات السياحية في بلادنا</p>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+
+            <div class="card">
+                <span class="badge">الأكثر طلباً</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Taghit_01.jpg" class="card-img" alt="صحراء تاغيت الجزائر">
+                <div class="card-body">
+                    <span style="color:var(--secondary); font-weight:bold; font-size: 0.9rem;">الصحراء الكبرى</span>
+                    <h2>سحر تاغيت وتيميمون</h2>
+                    <ul class="specs">
+                        <li><i class="fas fa-bus"></i> تنقل مريح في حافلات حديثة</li>
+                        <li><i class="fas fa-home"></i> إقامة في دور ضيافة تقليدية</li>
+                        <li><i class="fas fa-fire"></i> سهرات نار وتارقي في قلب الكثبان</li>
+                        <li><i class="fas fa-truck-monster"></i> جولات بسيارات 4x4</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <div class="price">39.000 <span>دج</span></div>
+                    <a href="#" class="btn-book">احجز الآن</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Fort_de_Santa_Cruz.jpg" class="card-img" alt="وهران سانتا كروز">
+                <div class="card-body">
+                    <span style="color:var(--secondary); font-weight:bold; font-size: 0.9rem;">الغرب الجزائري</span>
+                    <h2>جوهرة الغرب (وهران)</h2>
+                    <ul class="specs">
+                        <li><i class="fas fa-landmark"></i> زيارة قلعة سانتا كروز وكنيستها</li>
+                        <li><i class="fas fa-hotel"></i> إقامة فندقية 4 نجوم فاخرة</li>
+                        <li><i class="fas fa-water"></i> جولة بحرية في كورنيش عين الترك</li>
+                        <li><i class="fas fa-utensils"></i> وجبات غداء تقليدية متنوعة</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <div class="price">22.000 <span>دج</span></div>
+                    <a href="#" class="btn-book">احجز الآن</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="badge" style="background:#0084ff">تجربة فريدة</span>
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=800&auto=format&fit=crop" class="card-img" alt="الغطس في الجزائر">
+                <div class="card-body">
+                    <span style="color:#0084ff; font-weight:bold; font-size: 0.9rem;">نشاطات بحرية</span>
+                    <h2>مغامرة الغطس (تيبازة)</h2>
+                    <ul class="specs">
+                        <li><i class="fas fa-mask"></i> غطس استكشافي مع مدربين محترفين</li>
+                        <li><i class="fas fa-video"></i> تصوير تحت الماء مجاني</li>
+                        <li><i class="fas fa-fish"></i> استكشاف الشعاب المرجانية والأسماك</li>
+                        <li><i class="fas fa-certificate"></i> شهادة مشاركة في نهاية اليوم</li>
+                    </ul>
+                </div>
+                <div class="card-footer">
+                    <div class="price">6.500 <span>دج</span></div>
+                    <a href="#" class="btn-book">جرب الآن</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer style="background: var(--primary); color: white; padding: 30px; text-align: center; margin-top: 50px;">
+        <p>Novelda Booking - نأخذكم إلى أجمل زوايا الجزائر</p>
+    </footer>
+
+</body>
+</html>

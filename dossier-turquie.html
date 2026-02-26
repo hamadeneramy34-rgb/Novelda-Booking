@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier Visa Turquie 2026 | Novelda Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #002d52;
+            --secondary: #f39c12;
+            --turkey-red: #e30a17;
+            --success: #27ae60;
+            --bg: #f0f2f5;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 0; }
+
+        /* --- حركة علم تركيا يرفرف --- */
+        .flag-wrapper { text-align: center; padding: 20px 0; background: white; }
+        .turkey-flag {
+            width: 120px;
+            animation: wave 3s i-linear infinite;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+        }
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(2deg); }
+            75% { transform: translateY(5px) rotate(-2deg); }
+        }
+
+        .dossier-card {
+            max-width: 800px; margin: -20px auto 50px;
+            background: white; border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary); color: white; padding: 40px 20px;
+            text-align: center; position: relative;
+        }
+        .header h1 { margin: 10px 0; font-size: 28px; text-transform: uppercase; letter-spacing: 1px; }
+        .header p { opacity: 0.9; font-size: 16px; }
+
+        /* --- التبويبات (Tabs) --- */
+        .tabs-nav {
+            display: flex; background: #eee; padding: 5px; gap: 5px;
+        }
+        .tab-btn {
+            flex: 1; padding: 15px; border: none; cursor: pointer;
+            font-weight: bold; font-size: 14px; transition: 0.3s;
+            border-radius: 10px; color: var(--primary);
+        }
+        .tab-btn.active { background: var(--secondary); color: white; }
+
+        .tab-content { display: none; padding: 30px; animation: slideUp 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- قائمة الوثائق --- */
+        .doc-list { list-style: none; padding: 0; }
+        .doc-item {
+            display: flex; align-items: center; padding: 15px;
+            border-bottom: 1px solid #f1f1f1; transition: 0.2s;
+        }
+        .doc-item:hover { background: #f9f9f9; }
+        .doc-item i { color: var(--success); margin-right: 15px; font-size: 20px; }
+        .doc-item .text { flex: 1; font-size: 15px; color: #333; }
+        .doc-item .lang-ar { display: block; font-size: 13px; color: #888; margin-top: 3px; }
+
+        /* --- تنبيه التجار --- */
+        .warning-box {
+            background: #fff3cd; border-left: 5px solid #ffc107;
+            padding: 15px; margin-top: 20px; border-radius: 8px; font-size: 14px;
+        }
+
+        .action-area {
+            text-align: center; padding: 30px; background: #fafafa;
+        }
+        .btn-print {
+            background: var(--turkey-red); color: white; padding: 15px 40px;
+            border-radius: 50px; border: none; font-weight: bold; cursor: pointer;
+            font-size: 16px; transition: 0.3s; display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-print:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(227, 10, 23, 0.3); }
+
+        @media print {
+            .tabs-nav, .btn-print, .back-link { display: none !important; }
+            .tab-content { display: block !important; }
+            .dossier-card { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flag-wrapper">
+        <svg class="turkey-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+            <rect width="1200" height="800" fill="#e30a17"/>
+            <circle cx="425" cy="400" r="200" fill="#fff"/>
+            <circle cx="475" cy="400" r="160" fill="#e30a17"/>
+            <polygon points="583,400 724,446 637,326 637,474 724,354" fill="#fff"/>
+        </svg>
+    </div>
+
+    <div class="dossier-card">
+        <div class="header">
+            <a href="visa-classique.html" class="back-link" style="color:white; text-decoration:none; font-size:12px; position:absolute; left:20px; top:20px;">
+                <i class="fas fa-arrow-left"></i> RETOUR
+            </a>
+            <h1>Dossier Visa Turquie</h1>
+            <p>Mise à jour Standard 2026 - Novelda Booking</p>
+        </div>
+
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="openTab(event, 'salaries')">SALARIÉS</button>
+            <button class="tab-btn" onclick="openTab(event, 'commercant')">COMMERÇANTS</button>
+            <button class="tab-btn" onclick="openTab(event, 'retraite')">RETRAITÉS</button>
+        </nav>
+
+        <div id="salaries" class="tab-content active">
+            <ul class="doc-list">
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Passeport original (Validité min. 6 mois) <span class="lang-ar">جواز سفر أصلي (صلاحية أكثر من 6 أشهر)</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">02 Photos d'identité (5x5 cm) fond blanc <span class="lang-ar">صورتان شمسيتان 5*5 خلفية بيضاء</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Attestation de travail originale <span class="lang-ar">شهادة عمل أصلية</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">3 dernières fiches de paie <span class="lang-ar">كشف الراتب لآخر 3 أشهر</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Relevé de compte (CCP/Bancaire) 6 derniers mois <span class="lang-ar">كشف حساب لآخر 6 أشهر</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Mise à jour CNAS (Affiliation) <span class="lang-ar">شهادة الانتساب للضمان الاجتماعي</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Acte de naissance / Fiche familiale <span class="lang-ar">شهادة ميلاد / شهادة عائلية</span></div></li>
+            </ul>
+        </div>
+
+        <div id="commercant" class="tab-content">
+            <ul class="doc-list">
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Passeport original (Validité min. 6 mois)</div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">02 Photos d'identité (5x5 cm) fond blanc</div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Registre de Commerce + Copie certifiée (CNRC) <span class="lang-ar">سجل تجاري أصلي + نسخة طبق الأصل من CNRC</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Relevé 6 mois Dinars OU Compte Euro (Min 1500€) <span class="lang-ar">كشف 6 أشهر دينار أو حساب أورو (أقل شيء 1500€)</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Carte d'artisan (Pour les artisans) <span class="lang-ar">بطاقة الحرفي (بالنسبة للحرفيين)</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Acte de naissance / Fiche familiale</div></li>
+            </ul>
+            <div class="warning-box">
+                <strong><i class="fas fa-info-circle"></i> NOTE :</strong> La copie du Registre de Commerce doit être validée par le CNRC pour l'année 2026.
+            </div>
+        </div>
+
+        <div id="retraite" class="tab-content">
+            <ul class="doc-list">
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Passeport original (Validité min. 6 months)</div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">02 Photos d'identité (5x5 cm) fond blanc</div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Attestation de Retraite + Fiche de paie (CNR) <span class="lang-ar">شهادة التقاعد + كشف الراتب من الصندوق الوطني</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Relevé de compte (CCP/Bancaire) 6 derniers mois</div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Affiliation CNAS <span class="lang-ar">شهادة الانتساب للضمان الاجتماعي</span></div></li>
+                <li class="doc-item"><i class="fas fa-check-circle"></i> <div class="text">Acte de naissance / Fiche familiale</div></li>
+            </ul>
+        </div>
+
+        <div class="action-area">
+            <button class="btn-print" onclick="window.print()">
+                <i class="fas fa-print"></i> IMPRIMER LE DOSSIER
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
